@@ -15,7 +15,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker Image using bootBuildImage...'
-                sh './gradlew bootBuildImage --imageName=${GITEA_REPO_NAME}'
+                sh "./gradlew bootBuildImage --imageName=${GITEA_REPO_NAME}"
             }
         }
 
