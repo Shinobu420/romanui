@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
+<html>
 <body>
-
+<h1>Römisch rechnen</h1>
+<p>Bitte geben Sie eine Leerzeichen-separierte Folge neuorömischer Zahlen an:</p>
+<form action="/calculate" method="post">
+    Eingabe: <input type="text" name="query">
+    <button type="submit">ok</button>
+</form>
+<p th:if="${result}">Ergebnis: "<span th:text="${result}"></span>"</p>
 </body>
 </html>

@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '4.0.1'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'maven-publish'
 }
 
 group = 'de.hsrm.mi.devops'
@@ -25,6 +26,25 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifact tasks.named('bootJar')
+        }
+    }
+    repositories {
+        maven {
+            name = "Forgejo"
+            url = "http://devops0303.intern.mi.hs-rm.de:3000/api/packages/devops/maven"
+            allowInsecureProtocol = true
+            credentials {
+                username = project.findProperty('forgejoUser') ?: ""
+                password = project.findProperty('forgejoPassword') ?: ""
+            }
+        }
+    }
 }
 
 tasks.named('test') {
