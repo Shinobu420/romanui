@@ -19,16 +19,21 @@ pipeline {
             }
         }
 
-        stage('Push to Registry') {
-            steps {
-                script {
-                    docker.withRegistry('http://devops0303.intern.mi.hs-rm.de:3000', env.FORGEJO_CREDENTIALS) {
-                        sh "docker tag ${JOB_BASE_NAME}:latest devops0303.intern.mi.hs-rm.de:3000/devops/${JOB_BASE_NAME}:latest"
-                        docker.image("devops0303.intern.mi.hs-rm.de:3000/devops/${JOB_BASE_NAME}:latest").push()
-                    }
-                }
-            }
+stage('Push to Registry') {
+    steps {
+        script {
+            // Ensure the registry URL does not have http:// for the tag prefix
+            def registryUrl = 'devops0303.intern.mi.hs-rm.de:3000'
+            def imagePath = "${registryUrl}/devops/${JOB_BASE_NAME}:latest"
 
+            docker.withRegistry("http://${registryUrl}", env.FORGEJO_CREDENTIALS) {
+                def myImage = docker.image("${JOB_BASE_NAME}:latest")
+                sh "docker tag ${JOB_BASE_NAME}:latest ${imagePath}"
+                docker.image(imagePath).push()
+            }
+        }
+    }
+}
         stage('Publish') {
             steps {
                 echo 'Publishing to Forgejo Package Registry...'
