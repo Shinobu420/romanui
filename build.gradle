@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'de.hsrm.mi.devops'
-version = '0.0.2'
+version = '0.0.6'
 description = 'romanui'
 
 java {

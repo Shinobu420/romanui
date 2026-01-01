@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import de.hsrm.mi.devops.romanui.clients.CalcClient;
 
 @Controller
+@Timed("romanui.api")
 public class RomanUIController {
     private final CalcClient calcClient;
 
