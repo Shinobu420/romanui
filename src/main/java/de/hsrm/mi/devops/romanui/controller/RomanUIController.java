@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import de.hsrm.mi.devops.romanui.clients.CalcClient;
+import io.micrometer.core.annotation.Timed;
 
 @Controller
 @Timed("romanui.api")
